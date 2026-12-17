@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { X, Clock, TrendingUp, Trash2 } from 'lucide-react';
-import Image from '@/components/general/ImgWithLoader';
+import { X, Search, Clock, TrendingUp, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { 
@@ -13,6 +12,7 @@ import {
   getSearchHistory,
   clearSearchHistory 
 } from '@/lib/searchService';
+import { NEEDS } from '@/lib/needs';
 
 export default function SearchBar() {
   const router = useRouter();
@@ -128,14 +128,9 @@ export default function SearchBar() {
       >
         <div className="icon-wrapper">
           {searchOpen ? (
-            <X size={22} />
+            <X size={20} strokeWidth={1.4} />
           ) : (
-            <Image 
-              src="/icons/search-icon.webp" 
-              alt="Search" 
-              width={22} 
-              height={22}
-            />
+            <Search size={20} strokeWidth={1.4} aria-hidden="true" />
           )}
         </div>
         <span className="search-text nav-action-label">Search</span>
@@ -157,17 +152,14 @@ export default function SearchBar() {
                 {isLoading ? (
                   <div className="search-spinner" />
                 ) : (
-                  <Image 
-                    src="/icons/search-icon.webp" 
-                    alt="Search" 
-                    width={18} 
-                    height={18}
-                  />
+                  <Search size={18} strokeWidth={1.4} aria-hidden="true" />
                 )}
               </div>
               <input 
                 type="text" 
-                placeholder="Search plants, seeds, pots..." 
+                autoFocus
+                aria-label="Search the shop"
+                placeholder="Try “pet friendly” or “balcony”" 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {
@@ -205,12 +197,7 @@ export default function SearchBar() {
                         className="suggestion-item"
                         onClick={() => handleSuggestionClick(suggestion)}
                       >
-                        <Image 
-                          src="/icons/search-icon.webp" 
-                          alt="" 
-                          width={14} 
-                          height={14}
-                        />
+                        <Search size={14} aria-hidden="true" />
                         <span>{suggestion}</span>
                       </button>
                     ))}
@@ -220,12 +207,12 @@ export default function SearchBar() {
                 {/* No results message */}
                 {!isLoading && searchQuery.length >= 2 && suggestions.length === 0 && (
                   <div className="no-results">
-                    <p>No suggestions found for &quot;{searchQuery}&quot;</p>
+                    <p>Press enter to search for &quot;{searchQuery}&quot;</p>
                     <button 
                       className="search-anyway"
                       onClick={() => handleSearch()}
                     >
-                      Search anyway
+                      Search
                     </button>
                   </div>
                 )}
@@ -267,6 +254,18 @@ export default function SearchBar() {
                         </button>
                       </div>
                     ))}
+                  </div>
+                )}
+
+                {/* Shopping by need */}
+                {!isLoading && searchQuery.length === 0 && (
+                  <div className="suggestions-section">
+                    <div className="section-title">What do you need?</div>
+                    <div className="need-chips">
+                      {NEEDS.map((n) => (
+                        <button key={n.id} type="button" className="need-chip" onClick={() => handleSuggestionClick(n.query)}>{n.label}</button>
+                      ))}
+                    </div>
                   </div>
                 )}
 

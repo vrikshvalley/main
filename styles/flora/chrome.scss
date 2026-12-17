@@ -1,0 +1,391 @@
+// Flora Plates: the header and the floating chrome, set over the older navbar styles.
+@use '../variables' as *;
+
+.navbar {
+  background: rgba($white, 0.94) !important;
+  backdrop-filter: saturate(1.1) blur(8px);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--rule) !important;
+  color: var(--ink) !important;
+  box-sizing: border-box;
+  height: var(--nav-h); // one height at every width; sticky things below it count on that
+}
+
+.navbar .nav-container {
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  padding: 0 var(--gutter);
+  gap: 1.5rem;
+}
+
+.nav-wordmark img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.navbar .nav-categories {
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+
+  .category-link {
+    font-family: var(--font-body) !important;
+    font-size: 0.9rem !important;
+    font-weight: 450;
+    letter-spacing: 0.005em;
+    color: var(--ink) !important;
+    padding: 0.4rem 0;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.1rem;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
+    &:hover::after,
+    &.is-active::after { transform: scaleX(1); }
+  }
+
+  .dropdown-menu {
+    background: var(--paper) !important;
+    border: 1px solid var(--ink) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .dropdown-item {
+    font-family: var(--font-body) !important;
+    font-size: 0.88rem !important;
+    color: var(--ink) !important;
+    border-radius: 0 !important;
+    &:hover, &.is-active { background: var(--paper-2) !important; }
+  }
+}
+
+.navbar .nav-actions {
+  gap: 0.25rem;
+
+  .nav-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 0.55rem;
+    color: var(--ink) !important;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    text-decoration: none;
+    flex-direction: row !important;
+  }
+
+  .icon-wrapper {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+    color: var(--ink);
+  }
+
+  .nav-action-label {
+    font-family: var(--font-body) !important;
+    font-size: 0.85rem !important;
+    color: var(--ink) !important;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -6px;
+    right: -9px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 0;
+    background: var(--madder) !important;
+    color: var(--paper) !important;
+    font: 600 0.65rem/17px var(--font-body);
+    text-align: center;
+  }
+
+  .hamburger {
+    color: var(--ink);
+    background: none;
+    border: 0;
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    @media (min-width: 1181px) { display: none !important; } // the category links need that much
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar .nav-actions .nav-action-label { display: none; }
+}
+
+// search: a ruled field under the header, the full width of a phone or tablet
+.navbar .nav-actions .expanded-search-bar {
+  top: 100%;
+  right: var(--gutter);
+  padding: 0;
+  width: 26rem;
+  max-width: none;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: 0 18px 40px -24px rgba(13, 26, 18, 0.45);
+
+  .search-input-wrapper { gap: 0.75rem; padding: 0 1rem; }
+  .search-icon img { width: 18px; height: 18px; }
+  input {
+    min-height: 3.5rem;
+    font: 400 1.05rem/1.2 var(--font-body);
+    color: var(--ink);
+    &::placeholder { font: inherit; color: var(--ink-soft); }
+  }
+  .search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    right: -1px;
+    max-height: calc(var(--seen) - 13rem);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: 0 18px 40px -24px rgba(13, 26, 18, 0.45);
+    * { font-family: var(--font-body); border-radius: 0; }
+    .section-title { justify-content: flex-start; gap: 0.5rem; font-size: 0.9rem; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--ink-soft); .clear-history-btn { margin-left: auto; } }
+  }
+
+  @media (max-width: 1024px) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-inline: 0;
+    .search-input-wrapper { padding: 0 var(--gutter); }
+    .search-suggestions { left: 0; right: 0; border-inline: 0; }
+  }
+}
+@media (max-width: 1024px) { .navbar .nav-actions { position: static; } }
+html .navbar .nav-actions .nav-action .icon-wrapper::before { content: none; }
+.navbar .nav-wordmark { padding: 0.5rem 0; }
+
+// mobile menu, as a contents page
+.mobile-menu {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--rule);
+
+  .mobile-category-text,
+  .mobile-category-link,
+  .mobile-nav-item,
+  .mobile-subcategory-item {
+    color: var(--ink) !important;
+  }
+  .mobile-category-text {
+    font-family: var(--font-heading) !important;
+    font-size: 1.5rem !important;
+    font-weight: 400 !important;
+  }
+  .mobile-category,
+  .mobile-nav-item {
+    border-color: var(--rule) !important;
+    border-radius: 0 !important;
+    background: none !important;
+  }
+  // one left edge: the page's own margin
+  .mobile-nav-section.mobile-nav-section,
+  .mobile-categories-section.mobile-categories-section { padding: 1rem var(--gutter) 0.75rem; border: 0; }
+  .mobile-nav-section.mobile-nav-section { padding-bottom: 2.5rem; }
+  .mobile-nav-section .mobile-nav-item { padding-inline: 0; border-left: 0; font: 400 1.05rem/1.2 var(--font-body); min-height: 2.75rem; display: flex; align-items: center; &::before { content: none; } &:hover { transform: none; text-decoration: underline; } }
+  .mobile-category-header, .mobile-category-header > * { padding-inline: 0 !important; }
+  .mobile-category-text, .mobile-category-link, .mobile-category-link-active { padding-inline: 0 !important; }
+
+  .mobile-nav-title.mobile-nav-title {
+    padding-left: 0;
+    margin-bottom: 0.5rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    font-family: var(--font-caption) !important;
+    font-style: italic;
+    color: var(--ink-soft) !important;
+  }
+}
+
+// --- the offer strip: one madder line, not a banner of pills
+.offer-countdown--banner,
+.offer-countdown {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  .offer-badge,
+  .offer-ticker-badge {
+    background: var(--madder) !important;
+    color: var(--paper) !important;
+    border-radius: 0 !important;
+    font-family: var(--font-body);
+  }
+  .offer-title,
+  .offer-title-text,
+  .offer-ticker-title {
+    font-family: var(--font-caption) !important;
+    font-style: italic;
+    font-weight: 400 !important;
+    color: var(--paper) !important;
+  }
+  .offer-unit,
+  .offer-clock > * {
+    background: transparent !important;
+    border: 1px solid rgba($white, 0.3) !important;
+    border-radius: 0 !important;
+    color: var(--paper) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .offer-cta {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border-radius: 0 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .offer-countdown.offer-countdown--banner {
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem var(--gutter);
+    .offer-title { flex: none; }
+    .offer-clock { gap: 0.3rem; min-width: 0; }
+    .offer-unit { padding: 0.25rem 0.4rem; white-space: nowrap; }
+    .offer-cta-long { display: none; }
+    .offer-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; }
+  }
+}
+.offer-countdown.offer-countdown .offer-unit small { font-size: 0.75rem; letter-spacing: 0.02em; opacity: 0.85; }
+.offer-ticker .offer-ticker-badge { font-size: 0.75rem; }
+@media (pointer: coarse) {
+  .offer-countdown .offer-cta, .offer-ticker { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .topbar .topbar-container { padding-block: 0; }
+  .navbar .nav-categories .category-link { display: inline-flex; align-items: center; min-height: 2.75rem; &::after { bottom: 0.5rem; } }
+  .offer-ends { white-space: nowrap; }
+  .topbar .topbar-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+
+// the days, hours and minutes are enough on a phone
+@media (max-width: 480px) {
+  .offer-countdown--banner .offer-unit:nth-child(4) { display: none; }
+}
+
+// phones have no frosted glass (too slow), so the header is solid there
+@media (max-width: 768px), (pointer: coarse) {
+  .navbar { background: var(--paper) !important; }
+}
+
+// --- floating help: square, ruled, quiet
+// on a phone the card sits where the round buttons are, so they step aside for it
+@media (max-width: 600px) {
+  body:has(.plant-nudge) :is(.whatsapp-float, .scroll-to-top) { opacity: 0 !important; visibility: hidden; }
+}
+.plant-nudge {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 40px -20px rgba(13, 26, 18, 0.35) !important;
+
+  .plant-nudge-eyebrow { display: none; }
+  .plant-nudge-cta {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    border-radius: 0 !important;
+  }
+  .plant-nudge-close { color: var(--ink) !important; background: none !important; }
+
+  // a phone gets one line and the button, so the page stays readable behind it
+  @media (max-width: 600px) {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 0.9rem 1rem 1rem;
+    h2 { font-size: 1.02rem; margin: 0 2.5rem 0.75rem 0; }
+    > p { display: none; }
+    .plant-nudge-close { top: 0.1rem; right: 0.1rem; width: 44px; height: 44px; }
+  }
+}
+
+.whatsapp-float {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  box-shadow: none !important;
+  .pulse-ring { display: none !important; }
+}
+
+// utility bar: plain Geist, not the old faux-bold serif
+.topbar .topbar-links a,
+.topbar .topbar-links .separator {
+  font-family: var(--font-body);
+  font-weight: 450;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+.topbar .topbar-links .separator { opacity: 0.4; }
+
+// floating buttons live in the bottom-right corner, WhatsApp below, back-to-top above it
+.whatsapp-float {
+  left: auto !important;
+  right: 30px !important;
+  border-radius: 0 !important;
+  @media (max-width: 768px) { right: 20px !important; }
+}
+.scroll-to-top {
+  bottom: 96px !important;
+  border-radius: 0 !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+  box-shadow: none !important;
+  @media (max-width: 768px) { bottom: 84px !important; right: 20px !important; }
+}
+
+// the narrowest phones: the four 44px buttons and the logo only fit with the gaps closed
+@media (max-width: 380px) {
+  .navbar .nav-container { gap: 0.5rem; padding-right: 0.25rem; }
+  .navbar .nav-container .nav-actions { gap: 0; .nav-action { padding: 0; min-width: 2.75rem; justify-content: center; } }
+}
+@media (max-width: 350px) {
+  .navbar .nav-wordmark img { height: 22px; }
+  .offer-ticker .offer-ticker-title { display: none; } // the badge and the clock say it
+}
+// back-to-top would stand on the text of a small screen, where a flick does the same
+@media (max-width: 380px), (max-height: 500px) { .scroll-to-top.scroll-to-top { display: none !important; } }
+
+// the heart in the header; on phones the menu carries it
+@media (max-width: 768px) { html .navbar .nav-actions .saved-link.nav-action { display: none; } }
+
+// ---------- shopping by need ----------
+.need-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.need-chips--row { padding: 1rem var(--gutter) 0; @media (max-width: 768px) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; > * { flex: none; } } }
+.need-chip.need-chip {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.95rem; border: 1px solid var(--rule); border-radius: 0; background: transparent;
+  color: var(--ink); font: 400 0.95rem/1 var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap;
+  &:hover { border-color: var(--ink); }
+  &:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  &[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+}
+.expanded-search-bar .need-chips { padding: 0.25rem 1rem 0.75rem; }
+
+// ---------- saved plants ----------
+.saved-page { padding-bottom: clamp(3.5rem, 7vw, 6rem); &__grid { margin-inline: 0; } &__note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin: 2.25rem var(--gutter) 0; text-align: center; } }

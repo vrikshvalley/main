@@ -1,0 +1,395 @@
+// Listing pages (category, subcategory, all products, search).
+// Loaded after styles/products.scss; overrides its look, keeps its layout logic.
+
+.plate-header {
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) var(--gutter) 0;
+  color: var(--ink);
+
+  &__title { position: relative; }
+  .spread { padding-bottom: 0.2em; } // room for descenders above the rule
+
+  // A category's model stands on the rule between the two halves of its name.
+  //   --tall  height of the model           --low  its width beside the letters / its height
+  //   --slot  the room it is given          --a, --b, --longest  widths of the halves in em
+  &.has-specimen { overflow-x: clip; }
+  &.has-specimen &__title { container-type: inline-size; }
+
+  &__stage {
+    --tall: min(25rem, 21cqw, 42vh, 29cqw / var(--low));
+    --slot: calc(var(--tall) * var(--low) + 3.5cqw);
+    --size: min(17rem, (100cqw - var(--slot)) / (var(--a) + var(--b)));
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    min-height: calc(var(--tall) * 1.04);
+
+    .spread { display: contents; font-size: var(--size); line-height: 0.8; }
+    .spread > span { grid-row: 1; padding-bottom: 0.2em; }
+    .spread > span:first-child { grid-column: 1; }
+    .spread > span:nth-child(2) { grid-column: 3; }
+  }
+
+  // the canvas is larger than the model: room for leaves, for turning, and for the shadow
+  // under its foot, which sits 17.9% up the frame (see SpecimenCanvas)
+  &__specimen {
+    grid-area: 1 / 2;
+    position: relative;
+    height: var(--tall);
+    .specimen {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--tall) * -0.236);
+      height: calc(var(--tall) * 1.318);
+      width: calc(var(--tall) * 2.6);
+      transform: translateX(-50%);
+    }
+    // the ground shadow melts away before the edge of the canvas
+    .specimen-canvas, .specimen__poster { mask: linear-gradient(to top, transparent, #000 2.5%), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+    .specimen__hint { display: none; }
+  }
+
+  &__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0.9rem 0 1rem;
+    border-top: 1px solid var(--line);
+    p { margin: 0; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+    .tabular { white-space: nowrap; }
+    a { color: var(--ink); text-underline-offset: 0.2em; }
+  }
+
+  @media (max-width: 700px) {
+    &__stage {
+      --tall: min(14rem, 46cqw / var(--low));
+      --size: min(6rem, (100cqw - var(--tall) * var(--low) - 0.75rem) / var(--longest));
+      display: block;
+      min-height: var(--tall);
+      padding-top: calc(var(--tall) - var(--size) * 2);
+      .spread { display: block; line-height: 0.9; }
+      .spread > span { display: block; padding: 0; }
+      .spread > span:last-child { padding-bottom: 0.2em; }
+    }
+    &__specimen {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: calc(var(--tall) * var(--low));
+    }
+    // a long name takes the full width, and the model stands on top of it
+    &__stage.is-long {
+      --tall: min(11.5rem, 62cqw / var(--low));
+      --size: min(5.4rem, 100cqw / var(--longest));
+      padding-top: calc(var(--tall) + 0.25rem);
+    }
+    &__stage.is-long &__specimen { top: 0; bottom: auto; }
+  }
+}
+
+.products-page.products-page {
+  background: var(--paper);
+  color: var(--ink);
+
+  // old photo hero is gone; any leftover wrapper stays out of the way
+  .products-header { display: none; }
+
+  // as wide as the title above it
+  .main-products-container { max-width: none; padding: clamp(1rem, 2.5vw, 2rem) var(--gutter) 0; }
+
+  // ---------- filters ----------
+  .filters-sidebar {
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    border-radius: 0;
+    box-shadow: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+
+    .filters-header {
+      border-bottom: 1px solid var(--rule);
+
+      h3 {
+        font-family: var(--font-body);
+        font-weight: 550;
+        font-size: 0.95rem;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--ink);
+
+        img { display: none; }
+      }
+    }
+
+    .filter-section {
+      border-bottom: 1px solid var(--rule);
+
+      h4, h3 {
+        font-family: var(--font-body);
+        font-weight: 550;
+        font-size: 0.95rem;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--ink);
+      }
+    }
+
+    .filter-links a,
+    .filter-links button {
+      border-radius: 0;
+      color: var(--ink-soft);
+      background: none;
+
+      &:hover, &.active {
+        color: var(--ink);
+        background: none;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+    }
+
+    .active-filters {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 0;
+    }
+
+    .filter-tag {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 0;
+    }
+
+    .clear-all { color: var(--madder); }
+
+    input[type='number'],
+    input[type='text'] {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      color: var(--ink);
+      &:focus { border-color: var(--ink); box-shadow: none; }
+    }
+
+    .price-slider {
+      accent-color: var(--ink);
+    }
+
+    .checkbox-label input { accent-color: var(--ink); }
+  }
+
+  .filters-backdrop { background: rgba(13, 26, 18, 0.55); }
+
+  // a panel over the page below the sidebar's width: solid paper, its title and close button always in view
+  @media (max-width: 1023px) {
+    .main-products-container.has-filters > .filters-sidebar.filters-sidebar {
+      width: min(26rem, 100%);
+      height: var(--seen);
+      padding: 0 var(--gutter) 2rem;
+      background: var(--paper);
+      overscroll-behavior: contain;
+
+      .filters-header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        min-height: var(--nav-h);
+        margin: 0 calc(-1 * var(--gutter)) 1rem;
+        padding: 0 0.5rem 0 var(--gutter);
+        background: var(--paper);
+        h3 { font-size: 1.15rem; }
+        .toggle-filters-mobile { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--ink); }
+      }
+    }
+  }
+  // with a mouse the row is the target; a finger gets a taller slider
+  .filters-sidebar .price-slider { @media (pointer: coarse) { height: 2.75rem; background: linear-gradient(to right, var(--ink) var(--value, 100%), var(--rule) var(--value, 100%)) center / 100% 2px no-repeat; } }
+
+  // ---------- toolbar ----------
+  .products-main .products-toolbar {
+    background: var(--paper);
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    box-shadow: none;
+    padding-left: 0;
+    padding-right: 0;
+
+    .toolbar-left .results-count {
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      strong, span { color: var(--ink); }
+    }
+
+    .toolbar-center .toolbar-search {
+      input {
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 0;
+        color: var(--ink);
+        &:focus { border-color: var(--ink); box-shadow: none; }
+      }
+    }
+
+    .toolbar-center .toolbar-search .toolbar-search-suggestions {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      box-shadow: 0 12px 32px -12px rgba(13, 26, 18, 0.25);
+    }
+
+    .toolbar-right .view-toggle {
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      background: transparent;
+
+      button {
+        border-radius: 0;
+        color: var(--ink-soft);
+        background: transparent;
+
+        &.active {
+          background: var(--ink);
+          color: var(--paper);
+        }
+      }
+    }
+
+    .toolbar-right .sort-dropdown {
+      .sort-button {
+        background: transparent;
+        border: 1px solid var(--rule);
+        border-radius: 0;
+        color: var(--ink);
+        &:hover { border-color: var(--ink); }
+      }
+
+      .sort-options {
+        background: var(--paper);
+        border: 1px solid var(--ink);
+        border-radius: 0;
+
+        button {
+          border-radius: 0;
+          &:hover { background: var(--paper-2); }
+          &.active { background: var(--ink); color: var(--paper); }
+        }
+      }
+    }
+
+    .toolbar-left .mobile-filter-toggle {
+      img { display: none; }
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 0;
+      border: 0;
+    }
+
+    @media (max-width: 768px) { .toolbar-center .toolbar-search { max-width: none; } }
+    .mobile-filter-toggle, .sort-button, .sort-options button, .toolbar-search input { font: 450 0.95rem/1.2 var(--font-body); min-height: 2.75rem; }
+  }
+
+  .products-main .products-grid.products-grid {
+    gap: 0 !important; // the cells share their lines
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    @media (min-width: 1600px) { &.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 2200px) { &.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    &.list { grid-template-columns: 1fr; }
+  }
+
+  .products-main .no-products,
+  .products-main .products-loading {
+    background: transparent;
+    border: 1px dashed var(--rule);
+    border-radius: 0;
+    color: var(--ink-soft);
+
+    h3 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .clear-filters-button {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 0;
+    }
+  }
+
+  .products-main .pagination {
+    button, a {
+      border-radius: 0;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+
+      &.active, &[aria-current='page'] {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      &:disabled { opacity: 0.35; }
+    }
+  }
+
+  // ---------- shop by type ----------
+  .subcategories-section {
+    border-top: 1px solid var(--rule);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    margin-top: 2rem;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+
+    h2 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .subcategories-slider {
+      .swiper-button-next,
+      .swiper-button-prev {
+        color: var(--paper);
+        background: var(--ink);
+        border-radius: 0;
+      }
+    }
+
+    .subcategory-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0.5rem;
+
+      .subcat-image { border-radius: 0; }
+
+      h3 {
+        font: 400 1.2rem/1.15 var(--font-heading);
+        color: var(--ink);
+        background: none;
+      }
+
+      &:hover { border-color: var(--ink); transform: none; }
+    }
+  }
+}
+
+.category-not-found {
+  color: var(--ink);
+
+  h1, h2 { font-family: var(--font-heading); font-weight: 400; }
+
+  .back-to-products {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 0;
+  }
+}

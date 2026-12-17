@@ -5,21 +5,27 @@ import Link from 'next/link';
 import { useDispatch } from 'react-redux';
 import {
   Droplets, Sun, Thermometer, CloudDrizzle, Sprout, PawPrint, AlertTriangle,
-  Minus, Plus, ShoppingBag, PackageCheck, Leaf, HeartHandshake, ChevronRight, Star, Truck, RotateCcw,
+  Minus, Plus, ShoppingBag, PackageCheck, Leaf, HeartHandshake, ChevronRight, Star,
 } from 'lucide-react';
 import { addItem } from '@/lib/slices/cartSlice';
 import { showSuccessToast } from '@/lib/toastHelpers';
 import { careHighlights } from '@/lib/productCare';
 import { priceWithOffer } from '@/lib/offers';
+import { useNow } from '@/lib/useNow';
 import { getReviewSummary } from '@/lib/reviews';
 import WishlistButton from '@/components/general/WishlistButton';
+import OrderButton from '@/components/cart/OrderButton';
+import PincodeCheck from '@/components/products/PincodeCheck';
+import WhatsAppGlyph from '@/components/general/WhatsAppGlyph';
+import { RETURN_SHORT } from '@/lib/policy';
+import { asItem, trackItems } from '@/lib/track';
 import CloudImage from '@/components/general/CloudImage';
+import Spread from '@/components/flora/Spread';
 import OfferCountdown from '@/components/general/OfferCountdown';
 import '@/styles/pdp.scss';
 import '@/styles/wishlistButton.scss';
-import { RETURN_SHORT } from '@/lib/policy';
+import '@/styles/flora/pdp.scss';
 
-const WHATSAPP_NUMBER = '919204745612';
 const LOW_STOCK_THRESHOLD = 10;
 
 const FACT_ICONS = {
@@ -76,7 +82,7 @@ function Gallery({ images, name, product }) {
                 src={src}
                 alt={i === 0 ? name : `${name}, photo ${i + 1}`}
                 widths={[640, 960, 1280]}
-                sizes="(max-width: 900px) 100vw, 560px"
+                sizes="(max-width: 900px) 100vw, 60vw"
                 priority={i === 0}
               />
             </div>
@@ -113,6 +119,7 @@ function Gallery({ images, name, product }) {
 }
 
 export default function ProductPage({ product, variant = 'page' }) {
+  const now = useNow();
   const dispatch = useDispatch();
   const ctaRef = useRef(null);
   const isQuickview = variant === 'quickview';
@@ -136,11 +143,17 @@ export default function ProductPage({ product, variant = 'page' }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product?.id]);
 
-  // Phones: show a sticky buy bar once the main buttons scroll out of view
+  useEffect(() => {
+    if (product?.id) trackItems('view_item', [asItem(product)]);
+    // once per product
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id]);
+
+  // Phones: a sticky buy bar whenever the main buttons are not on the screen
   useEffect(() => {
     if (isQuickview || !ctaRef.current) return;
     const io = new IntersectionObserver(
-      ([entry]) => setShowStickyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      ([entry]) => setShowStickyBar(!entry.isIntersecting),
       { threshold: 0 }
     );
     io.observe(ctaRef.current);
@@ -166,7 +179,7 @@ export default function ProductPage({ product, variant = 'page' }) {
 
   // Regular price for the chosen option, then the running offer (lib/offers.js) if any
   const regularPrice = Number(selectedVariant?.price ?? product.price ?? 0);
-  const { price, offer } = priceWithOffer(product, regularPrice);
+  const { price, offer } = priceWithOffer(product, regularPrice, now);
   const mrp = Number(product.mrp ?? product.compareAtPrice ?? product.originalPrice);
   const refPrice = offer ? regularPrice : mrp;
   const showRefPrice = Number.isFinite(refPrice) && refPrice > price;
@@ -188,18 +201,13 @@ export default function ProductPage({ product, variant = 'page' }) {
     selectedVariant && !isPlaceholderLabel(selectedVariant.label || selectedVariant.name) && `Option: ${selectedVariant.label || selectedVariant.name}`,
   ].filter(Boolean);
 
-  const orderOnWhatsApp = () => {
-    const link = typeof window !== 'undefined' ? `${window.location.origin}/products/${product.slug}` : '';
-    const lines = [
-      product.priceOnCustomization ? "Hi, I'd like a quote for:" : "Hi, I'd like to order:",
-      '',
-      `${product.name}`,
-      ...optionSummary,
-      `Quantity: ${quantity}`,
-      product.priceOnCustomization ? null : `Price: ₹${price * quantity}${offer ? ` (${offer.title} offer, ${offer.discountPercent}% off)` : ''}`,
-      link,
-    ].filter((l) => l !== null);
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+  const variantLabel = isPlaceholderLabel(selectedVariant?.label || selectedVariant?.name) ? null : selectedVariant?.label || selectedVariant?.name;
+  const tracked = [asItem(product, { price, qty: quantity, variant: variantLabel || undefined })];
+  const order = {
+    items: [{ name: product.name, options: optionSummary, qty: quantity, price, link: `https://www.vrikshvalley.com/products/${product.slug}` }],
+    savings: offer ? (regularPrice - price) * quantity : 0,
+    quote: Boolean(product.priceOnCustomization),
+    tracked,
   };
 
   const addToCart = () => {
@@ -216,9 +224,10 @@ export default function ProductPage({ product, variant = 'page' }) {
         quantity,
         color: selectedColor,
         size: selectedSize,
-        variant: isPlaceholderLabel(selectedVariant?.label || selectedVariant?.name) ? null : selectedVariant?.label || selectedVariant?.name,
+        variant: variantLabel,
       })
     );
+    trackItems('add_to_cart', tracked);
     showSuccessToast(`${product.name} added to your cart`);
   };
 
@@ -241,6 +250,8 @@ export default function ProductPage({ product, variant = 'page' }) {
           </nav>
         )}
 
+        {!isQuickview && <Spread text={product.name} className="pdp-name" />}
+
         <div className="pdp-grid">
           <Gallery images={images} name={product.name} product={product} />
 
@@ -251,7 +262,7 @@ export default function ProductPage({ product, variant = 'page' }) {
               {product.featured && <span className="pdp-badge pdp-badge--hot">Featured pick</span>}
             </div>
 
-            <h1 className="pdp-title">{product.name}</h1>
+            {isQuickview && <h2 className="pdp-title">{product.name}</h2>}
 
             {reviewSummary && (
               <a href="#reviews" className="pdp-rating" aria-label={`Rated ${reviewSummary.average} out of 5 from ${reviewSummary.count} reviews`}>
@@ -284,34 +295,6 @@ export default function ProductPage({ product, variant = 'page' }) {
               <span className="pdp-stock-dot" aria-hidden="true" />
               {inStock ? (lowStock ? `Only ${stock} left in stock` : 'In stock, ready to ship') : 'Out of stock'}
             </div>
-
-            {description && (
-              <div className="pdp-desc">
-                <p className={expanded ? '' : 'is-clamped'}>{description}</p>
-                {description.length > (isQuickview ? 180 : 120) && (
-                  <button type="button" className="pdp-link-btn" onClick={() => setExpanded((v) => !v)}>
-                    {expanded ? 'Show less' : 'Read more'}
-                  </button>
-                )}
-              </div>
-            )}
-
-            {facts.length > 0 && (
-              <ul className="pdp-facts" aria-label="Care at a glance">
-                {facts.map(({ key, label, value }) => {
-                  const Icon = FACT_ICONS[key] || Leaf;
-                  return (
-                    <li key={key} className={`pdp-fact pdp-fact--${key}`}>
-                      <Icon size={20} aria-hidden="true" />
-                      <span>
-                        <small>{label}</small>
-                        {value}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
 
             {fixedSize && <p className="pdp-fixed-option">Comes in a <strong>{fixedSize}</strong></p>}
 
@@ -360,8 +343,6 @@ export default function ProductPage({ product, variant = 'page' }) {
               </fieldset>
             )}
 
-            {offer && <OfferCountdown variant="card" offerId={offer.id} />}
-
             <div className="pdp-buy" ref={ctaRef}>
               <div className="pdp-qty" role="group" aria-label="Quantity">
                 <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" disabled={quantity <= 1}>
@@ -373,32 +354,56 @@ export default function ProductPage({ product, variant = 'page' }) {
                 </button>
               </div>
 
-              <button type="button" className="pdp-cta pdp-cta--whatsapp" onClick={orderOnWhatsApp} disabled={!inStock && !product.priceOnCustomization}>
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
-                  <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88" />
-                </svg>
-                {product.priceOnCustomization ? 'Get a quote on WhatsApp' : 'Order on WhatsApp'}
-              </button>
-
               {!product.priceOnCustomization && (
                 <button type="button" className="pdp-cta pdp-cta--cart" onClick={addToCart} disabled={!inStock}>
                   <ShoppingBag size={19} aria-hidden="true" />
                   Add to cart
                 </button>
               )}
+
+              <OrderButton order={order} className="pdp-cta pdp-cta--whatsapp" disabled={!inStock && !product.priceOnCustomization}>
+                <WhatsAppGlyph />
+                {product.priceOnCustomization ? 'Get a quote on WhatsApp' : 'Order on WhatsApp'}
+              </OrderButton>
             </div>
 
+            {(inStock || product.priceOnCustomization) && <PincodeCheck />}
+
+            {offer && <OfferCountdown variant="card" offerId={offer.id} />}
+
             <ul className="pdp-trust">
-              {!isQuickview && (
-                <>
-                  <li><Truck size={18} aria-hidden="true" /> Free shipping across India, delivered in 3 to 10 business days</li>
-                  <li><RotateCcw size={18} aria-hidden="true" /> <span>{RETURN_SHORT}. <Link href="/cancellation-refund">Returns policy</Link></span></li>
-                </>
-              )}
-              <li><Leaf size={18} aria-hidden="true" /> Handpicked and checked before dispatch</li>
-              <li><PackageCheck size={18} aria-hidden="true" /> {boxItems.length ? `In the box: ${boxItems.join(', ')}` : 'Eco-friendly, plastic-light packaging'}</li>
+              <li><PackageCheck size={18} aria-hidden="true" /> <span>{RETURN_SHORT}. We replace it or refund you. <Link prefetch={false} href="/cancellation-refund">How</Link></span></li>
               <li><HeartHandshake size={18} aria-hidden="true" /> Free plant-care help on WhatsApp after you buy</li>
+              <li><Leaf size={18} aria-hidden="true" /> {boxItems.length && isQuickview ? `In the box: ${boxItems.join(', ')}` : 'Handpicked and checked before dispatch'}</li>
             </ul>
+
+            {description && (
+              <div className="pdp-desc">
+                <p className={expanded ? '' : 'is-clamped'}>{description}</p>
+                {description.length > (isQuickview ? 180 : 120) && (
+                  <button type="button" className="pdp-link-btn" onClick={() => setExpanded((v) => !v)}>
+                    {expanded ? 'Show less' : 'Read more'}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {isQuickview && facts.length > 0 && (
+              <ul className="pdp-facts" aria-label="Care at a glance">
+                {facts.map(({ key, label, value }) => {
+                  const Icon = FACT_ICONS[key] || Leaf;
+                  return (
+                    <li key={key} className={`pdp-fact pdp-fact--${key}`}>
+                      <Icon size={20} aria-hidden="true" />
+                      <span>
+                        <small>{label}</small>
+                        {value}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         </div>
       </section>
@@ -409,9 +414,12 @@ export default function ProductPage({ product, variant = 'page' }) {
             <strong>{product.name}</strong>
             <span>₹{(price * quantity).toLocaleString('en-IN')}</span>
           </div>
-          <button type="button" className="pdp-cta pdp-cta--whatsapp" onClick={orderOnWhatsApp} disabled={!inStock} tabIndex={showStickyBar ? 0 : -1}>
-            Order on WhatsApp
+          <button type="button" className="pdp-cta pdp-cta--cart" onClick={addToCart} disabled={!inStock} tabIndex={showStickyBar ? 0 : -1}>
+            Add to cart
           </button>
+          <OrderButton order={order} className="pdp-cta pdp-cta--whatsapp" disabled={!inStock} tabIndex={showStickyBar ? 0 : -1} aria-label="Order on WhatsApp">
+            <WhatsAppGlyph size={18} /> Order
+          </OrderButton>
         </div>
       )}
     </>
