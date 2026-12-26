@@ -43,6 +43,21 @@ const nextConfig = {
         destination: "/blogs/:slug",
         permanent: true,
       },
+      {
+        source: "/:path((?!admin(?:/|$)|api(?:/|$)|_next(?:/|$)).+)",
+        has: [{ type: "host", value: "admin\\..*" }],
+        destination: "/",
+        permanent: false,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "admin\\..*" }],
+        destination: "/admin",
+      },
     ];
   },
   async headers() {
