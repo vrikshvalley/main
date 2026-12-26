@@ -22,6 +22,26 @@
   // shown until the water is ready, and if WebGL2 is missing
   background: radial-gradient(ellipse 75% 70% at 50% 45%, #0d452e, #031a11 100%);
 
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      95deg,
+      rgba(6, 20, 12, 0.84) 0%,
+      rgba(6, 20, 12, 0.6) 52%,
+      rgba(6, 20, 12, 0.25) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    justify-content: flex-start;
+    padding: 2rem clamp(2rem, 5vw, 5rem);
+    text-align: left;
+  }
+
   @media (max-width: 1023px) {
     padding: 2rem 1rem 2.5rem;
   }
@@ -85,12 +105,20 @@ $mint: #35e498;
 $ivory: #f6f1e4;
 
 .pondContent {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 920px;
+  max-width: 1120px;
+  margin: 0 auto;
   min-width: 0;
+
+  @media (min-width: 768px) {
+    align-items: flex-start;
+    text-align: left;
+  }
 
   a {
     text-decoration: none;
@@ -109,12 +137,13 @@ $ivory: #f6f1e4;
 
   .heroTitle {
     margin: 0;
-    font-size: clamp(2.6rem, min(7vw, 11svh), 6rem);
+    font-size: clamp(2.4rem, min(5.5vw, 9.5svh), 5rem);
     font-weight: 400;
     line-height: 0.98;
     letter-spacing: -0.014em;
     color: $ivory;
     text-wrap: balance;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
   }
 
   .heroLine,
@@ -130,13 +159,14 @@ $ivory: #f6f1e4;
 
   .heroSubtitle {
     max-width: 34em;
-    margin: clamp(0.6rem, 1.8svh, 1.1rem) auto 0;
+    margin: clamp(0.6rem, 1.8svh, 1.1rem) 0 0;
     font-family: var(--font-body);
     font-size: clamp(0.95rem, 2.3svh, 1.125rem);
     line-height: 1.55;
     letter-spacing: -0.012em;
-    color: rgba($white, 0.86);
+    color: rgba($white, 0.92);
     text-wrap: balance;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -148,6 +178,10 @@ $ivory: #f6f1e4;
   justify-content: center;
   gap: 0.85rem;
   margin-top: clamp(0.8rem, 2.4svh, 1.6rem);
+
+  @media (min-width: 768px) {
+    justify-content: flex-start;
+  }
 
   .heroButton {
     display: inline-flex;
