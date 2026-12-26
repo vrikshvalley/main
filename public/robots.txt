@@ -3,8 +3,9 @@
 
 User-agent: *
 Allow: /
-# listing pages read their products here; crawlers need it to show them
+# listing pages and the menu read these; crawlers need them to show products and categories
 Allow: /api/products
+Allow: /api/categories
 
 Disallow: /admin/
 Disallow: /api/
