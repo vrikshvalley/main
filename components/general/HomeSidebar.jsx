@@ -29,18 +29,19 @@ export default function HomeSidebar() {
   const sectionRefs = useRef({});
   // Keep sidebar fixed by default
 
+  // Same order as the sections in app/page.jsx
   const sections = [
     { id: 'hero', label: 'Home', icon: Home },
-    { id: 'featured', label: 'Featured', icon: Star },
-    { id: 'new-arrivals', label: 'New Arrivals', icon: Sparkles },
-    { id: 'why-choose', label: 'Why Us', icon: Heart },
     { id: 'impact', label: 'Impact', icon: Leaf },
+    { id: 'featured', label: 'Featured', icon: Star },
+    { id: 'why-choose', label: 'Why Us', icon: Heart },
+    { id: 'new-arrivals', label: 'New Arrivals', icon: Sparkles },
     { id: 'testimonials', label: 'Reviews', icon: MessageCircle },
-    { id: 'team', label: 'Team', icon: Users },
     { id: 'faqs', label: 'FAQs', icon: HelpCircle },
     { id: 'location', label: 'Location', icon: MapPin },
-    { id: 'blogs', label: 'Blogs', icon: BookOpen },
     { id: 'about', label: 'About', icon: Info },
+    { id: 'team', label: 'Team', icon: Users },
+    { id: 'blogs', label: 'Blogs', icon: BookOpen },
   ];
   
   // Only show on homepage
