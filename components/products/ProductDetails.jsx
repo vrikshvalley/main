@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Droplets, Sun, Thermometer, CloudDrizzle, Shovel, Scissors, Sprout, Leaf, Star, Truck, RotateCcw } from 'lucide-react';
-import { parseCareDetails } from '@/lib/productCare';
+import { Droplets, Sun, Thermometer, CloudDrizzle, Shovel, Scissors, Sprout, Leaf, Star, Truck, RotateCcw, PawPrint, PackageOpen, HandHeart, MessageCircle, Ruler } from 'lucide-react';
+import { careHighlights, parseCareDetails } from '@/lib/productCare';
 import { getReviews, getReviewSummary } from '@/lib/reviews';
 import '@/styles/pdp.scss';
-import { RETURN_RULE, COUNTRY_OF_ORIGIN } from '@/lib/policy';
+import { RETURN_RULE, RETURN_SHORT, COUNTRY_OF_ORIGIN } from '@/lib/policy';
+import { DELIVERY_BY_AREA, DELIVERY_RANGE } from '@/lib/delivery';
 
 const CARE_ICONS = {
   water: Droplets,
@@ -14,6 +15,11 @@ const CARE_ICONS = {
   soil: Shovel,
   pruning: Scissors,
   feeding: Sprout,
+};
+
+const CELL_ICONS = {
+  ...CARE_ICONS, care: Sprout, pet: PawPrint, petWarn: PawPrint, size: Ruler, delivery: Truck,
+  arrival: PackageOpen, checked: HandHeart, help: MessageCircle,
 };
 
 // Long blocks of copy read as two-sentence paragraphs; no words are changed.
@@ -61,10 +67,42 @@ export default function ProductDetails({ product }) {
     ['Country of origin', COUNTRY_OF_ORIGIN],
   ].filter(([, v]) => v);
 
+  // the ruled table: what this one needs, then what we do
+  const facts = careHighlights(product);
+  if (product.light && !facts.some((f) => f.key === 'light')) facts.unshift({ key: 'light', label: 'Light', value: product.light });
+  const size = (product.sizes || []).filter(Boolean).join(', ') || product.size;
+  const cells = [
+    ...facts,
+    size && { key: 'size', label: isPlant ? 'Pot' : 'Size', value: isPlant ? `Comes in a ${size}` : size },
+    { key: 'delivery', label: 'Delivery', value: `Free across India, in ${DELIVERY_RANGE}` },
+    { key: 'arrival', label: 'On arrival', value: RETURN_SHORT },
+    { key: 'checked', label: 'Before it leaves', value: 'Handpicked and checked, in plastic-light packaging' },
+    { key: 'help', label: 'Afterwards', value: 'Free plant-care help on WhatsApp' },
+  ].filter(Boolean);
+  // full rows only: the table never ends on a hole
+  const shown = cells.slice(0, Math.max(3, Math.floor(cells.length / 3) * 3));
+
   return (
+    <>
+    <section className="pdp-know" aria-labelledby="pdp-know-title">
+      <h2 id="pdp-know-title" className="center-title">{isPlant ? 'Living with it' : 'Good to know'}</h2>
+      <ul className="ruled">
+        {shown.map((c, i) => {
+          const Icon = CELL_ICONS[c.key] || Leaf;
+          return (
+            <li key={c.key} className="fact reveal" style={{ '--reveal-delay': `${(i % 3) * 0.08}s` }}>
+              <span className="ring" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <Icon size={44} strokeWidth={0.9} aria-hidden="true" />
+              <h3>{c.label}</h3>
+              <p>{c.value}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
     <section className="pdp-details" aria-labelledby="pdp-details-title">
-      <h2 id="pdp-details-title" className="pdp-details-title">
-        Product details
+      <h2 id="pdp-details-title" className="center-title">
+        The details
       </h2>
 
       <div className="pdp-details-grid">
@@ -137,8 +175,7 @@ export default function ProductDetails({ product }) {
               <li>
                 <Truck size={18} aria-hidden="true" />
                 <span>
-                  Free shipping across India. Metro cities 3 to 4 business days, state capitals 4 to 5, other
-                  cities 5 to 7, remote areas 7 to 10. <Link href="/shipping-policies">Shipping policy</Link>
+                  Free shipping across India. {DELIVERY_BY_AREA} <Link href="/shipping-policies">Shipping policy</Link>
                 </span>
               </li>
               <li>
@@ -208,5 +245,6 @@ export default function ProductDetails({ product }) {
         </figure>
       )}
     </section>
+    </>
   );
 }

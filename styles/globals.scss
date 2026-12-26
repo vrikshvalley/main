@@ -13,13 +13,30 @@
   --vv-cream: #{$white};
   --vv-sun: #{$yellow};
 
-  // Type: Helvetica only (self-hosted below), with its closest system relatives.
-  --font-heading: 'Helvetica', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Helvetica', 'Helvetica Neue', Arial, sans-serif;
-  --font-accent: 'Helvetica', 'Helvetica Neue', Arial, sans-serif;
+  // Type: Caslon for titles and captions, Geist for interface (next/font, see app/layout.js)
+  --font-heading: #{$font-heading};
+  --font-body: #{$font-primary};
+  --font-accent: #{$font-caption};
+  --font-caption: #{$font-caption};
 
-  --bg: #{$primary-bg};
-  --fg: #{$text-primary};
+  // Flora Plates roles
+  --paper: #{$white};
+  --paper-2: #{$paper-2};
+  --ink: #{$dark-green};
+  --ink-soft: #{$ink-soft};
+  --night: #{$night};
+  --rule: #{$rule};
+  --line: #7f8f81; // table lines
+  --panel: #d9d6cb; // behind studio stills and product photos
+  --madder: #{$yellow};
+  --leaf: #{$teal};
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --nav-h: 4.5rem; // the header, everywhere
+  --seen: 100svh; // the visible height; app/layout.js keeps it exact
+
+  --bg: var(--paper);
+  --fg: var(--ink);
   --brand: #{$accent-primary};
   --muted: #{$text-secondary};
   --home-section-padding: 3rem 1.5rem;
@@ -194,7 +211,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Helvetica', Arial, sans-serif;
+  font-family: var(--font-body);
   color: var(--fg);
   overflow: visible;
   width: 100%;
@@ -609,3 +626,23 @@ html body {
     background: $teal-ink !important;
   }
 }
+
+// ============================================================
+// Flora Plates base (2026-12 redesign)
+// ============================================================
+// One paper for every page; the dark moments are scenes, not page grounds.
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+body { font-family: var(--font-body); }
+::selection { background: var(--ink); color: var(--paper); }
+html { scrollbar-color: var(--ink-soft) var(--paper-2); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--paper-2); }
+::-webkit-scrollbar-thumb { background: var(--ink-soft); border: 3px solid var(--paper-2); border-radius: 0; }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+input, textarea { caret-color: var(--madder); }
+.tabular, [data-price] { font-variant-numeric: tabular-nums lining-nums; }

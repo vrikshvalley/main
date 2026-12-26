@@ -1,0 +1,182 @@
+// A product as one cell of the ruled table: circled number, centred photograph, centred caption.
+@use '../variables' as *;
+
+.plate-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: clamp(1rem, 1.6vw, 1.5rem) clamp(0.75rem, 1.6vw, 1.75rem) clamp(1rem, 1.6vw, 1.5rem);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  background: var(--paper);
+  transition: background-color 0.5s var(--ease-out);
+
+  &__mat { position: relative; display: flex; flex-direction: column; align-items: center; }
+  &__no { margin-bottom: clamp(0.9rem, 1.6vw, 1.5rem); }
+
+  &__window {
+    position: relative;
+    width: 72%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease-out), opacity 0.6s var(--ease-out);
+    &--alt { opacity: 0; }
+    &--empty { background: var(--panel); }
+  }
+
+  &__tag {
+    position: absolute;
+    top: 0.25rem;
+    left: 0;
+    padding: 0.3rem 0.5rem;
+    background: var(--madder);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    &--ink { background: var(--ink); }
+  }
+
+  &__stamp {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    padding: 0.4rem 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.82rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  &__keep {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color 0.2s;
+    &:hover { color: var(--ink); }
+    &.is-on { color: var(--madder); }
+  }
+
+  &__caption {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+    min-width: 0;
+  }
+
+  &__name { overflow-wrap: anywhere;
+    font: 400 clamp(1.25rem, 1.7vw, 1.65rem)/1.08 var(--font-heading);
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  &__meta, &__desc { font-size: 0.88rem; line-height: 1.4; color: var(--ink-soft); margin: 0; }
+  &__desc { max-width: 60ch; }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    span { color: var(--ink-soft); }
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  &__price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 1.02rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    s { font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+    small { font-weight: 400; font-size: 0.8rem; color: var(--ink-soft); }
+    &--ask { font-weight: 400; }
+  }
+
+  &__add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: 500 0.88rem/1 var(--font-body);
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    &:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+    &:disabled { border-color: var(--rule); color: var(--ink-soft); cursor: not-allowed; }
+  }
+
+  @media (hover: hover) {
+    &:hover { background: #fbfaf6; }
+    &:hover &__img { transform: scale(1.045); }
+    &:hover &__img--alt { opacity: 1; }
+  }
+  &:focus-visible { outline: 2px solid var(--leaf); outline-offset: -3px; }
+
+  &.is-sold-out &__img { filter: grayscale(0.6); opacity: 0.75; }
+
+  // list view: picture left, caption right
+  &--list {
+    display: grid;
+    grid-template-columns: minmax(8rem, 13rem) 1fr;
+    gap: 1.75rem;
+    align-items: center;
+    text-align: left;
+    .plate-card__window { width: 100%; }
+    .plate-card__no { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 1; background: var(--paper); margin: 0; }
+    .plate-card__caption { align-items: flex-start; margin: 0; }
+    .plate-card__foot { justify-content: flex-start; }
+    .plate-card__keep { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    &__window { width: 100%; }
+    &__tag { top: 2.65rem; } // on the photograph's corner, clear of the number
+    &__keep { top: -0.6rem; right: -0.4rem; }
+    &__foot { flex-direction: column; align-items: stretch; align-self: stretch; text-align: center; }
+    &__price { justify-content: center; }
+    &--list { gap: 1rem; grid-template-columns: 7rem 1fr; .plate-card__foot { align-items: flex-start; } }
+  }
+}
