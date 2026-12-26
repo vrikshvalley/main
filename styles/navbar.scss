@@ -10,7 +10,6 @@
   color: $text-primary;
   background-color: $text-primary;
   box-shadow: $shadow-medium;
-  backdrop-filter: blur(25px);
 }
   .nav-container {
   max-width: 1500px;
@@ -66,9 +65,6 @@
       align-items: center;
       gap: 0.25rem;
       
-      .chevron-icon {
-        transition: transform 0.2s ease;
-      }
       
       &::after {
         content: '';
@@ -84,9 +80,6 @@
       &:hover { 
         color: $bg-secondary;
         
-        .chevron-icon {
-          transform: rotate(180deg);
-        }
         
         &::after {
           width: 100%;
@@ -587,70 +580,6 @@ color.adjust($accent-primary, $lightness: -5%);
       }
     }
 
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-
-      @media (max-width: 768px) {
-        display: none;
-      }
-      
-      .search-icon {
-        position: absolute;
-        left: 0.75rem;
-        top: 50%;
-        transform: translateY(-50%);
-        color: $primary-bg;
-     
-        opacity: 0.6;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-      }
-
-      input {
-        padding: 0.5rem 0.8rem 0.5rem 2.75rem;
-        border-radius: 20px;
-        font-family: 'Helvetica', Arial, sans-serif;
-        font-size: 0.95rem;
-        font-weight: 500;
-        border: 2px solid rgba($primary-bg, 0.2);
-        background-color: rgba($text-primary, 0.6);
-        color: $primary-bg;
-        width: 220px;
-        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        
-        &::placeholder {
-          font-size: 0.9rem;
-          color: rgba($primary-bg, 0.6);
-          font-family: 'Helvetica', Arial, sans-serif;
-        }
-        
-        &:focus {
-          outline: none;
-          border-color: $accent-primary;
-          box-shadow: 0 0 0 3px rgba($accent-primary, 0.15);
-          background-color: rgba($text-primary, 0.9);
-          width: 260px;
-          
-          & + .search-icon {
-            opacity: 1;
-            color: $accent-primary;
-          }
-        }
-      }
-
-      &.focused {
-        .search-icon {
-          opacity: 1;
-          color: $accent-primary;
-        }
-      }
-    }
-
     // Cart and Profile icons styling
     .cart-icon,
     .profile-icon {
@@ -1103,22 +1032,6 @@ color.adjust($accent-primary, $lightness: -5%);
         }
       }
 
-      .search-box {
-        input {
-          width: 120px;
-          padding: 0.4rem 0.8rem 0.4rem 2.5rem;
-          font-size: 0.85rem;
-
-          &::placeholder {
-            font-size: 0.85rem;
-          }
-        }
-
-        .search-icon {
-          left: 0.6rem;
-        }
-      }
-
       // Reduce font size for cart and profile on mobile
       .cart-icon,
       .profile-icon {
@@ -1497,5 +1410,18 @@ html .navbar .nav-actions {
 
   @media (max-width: 768px) {
     gap: 0.25rem;
+  }
+}
+
+// 320 to 355px: the logo and the four 44px buttons are wider than the screen, which
+// pushed the menu button off it.
+@media (max-width: 355px) {
+  .navbar .nav-container {
+    gap: 0;
+    padding-inline: 0.25rem;
+
+    .nav-logo img {
+      max-width: 100px;
+    }
   }
 }

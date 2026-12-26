@@ -265,7 +265,3 @@
     }
   }
 }
-
-/* Responsive grid used by profile page */
-.profile-grid { display:grid; grid-template-columns: 280px 1fr; gap:1.25rem; }
-@media (max-width: 880px) { .profile-grid { grid-template-columns: 1fr; } }

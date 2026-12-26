@@ -175,7 +175,8 @@ export default function Navbar() {
       <div className="nav-container">
         {/* Left: Logo */}
         <div className="nav-logo">
-          <Link href="/">
+          {/* no need to fetch home while already on it */}
+          <Link href="/" prefetch={pathname === '/' ? false : null}>
             <Image src="/big-logo-nav.webp" alt="Logo" width={204} height={40} style={{ width: 'auto', height: 'auto' }} />
           </Link>
         </div>

@@ -21,7 +21,7 @@ export default function ProfileIcon() {
 
   // The whole icon + label is one link, so the picture is clickable too.
   return (
-    <Link
+    <Link prefetch={false}
       href={user ? '/profile' : '/auth/signin'}
       className="profile-icon nav-action"
       aria-label={user ? 'Profile' : 'Login'}

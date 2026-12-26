@@ -119,12 +119,6 @@
   }
 }
 
-.home-sidebar.anchored {
-  position: absolute;
-  transform: translateX(-50%); // keep horizontal centering consistent when anchored
-  bottom: auto;
-}
-
 @keyframes tooltipSlide {
   from {
     opacity: 0;

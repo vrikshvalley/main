@@ -125,7 +125,8 @@
     }
   }
 
-  @media (max-width: 400px) {
+  // the long button needs 465px beside the badge and the clock
+  @media (max-width: 459px) {
     gap: 0.4rem;
     padding: 0.55rem 0.5rem;
 
@@ -159,6 +160,30 @@
 
   .offer-cta {
     padding-block: 0.35rem;
+  }
+
+  // 360 and 375px phones: tighter, or the clock covers the badge
+  @media (max-width: 389px) {
+    .offer-clock {
+      gap: 0.2rem;
+    }
+
+    .offer-unit {
+      padding-inline: 0.25rem;
+    }
+
+    .offer-cta {
+      padding-inline: 0.7rem;
+    }
+  }
+
+  // the narrowest screens: unit under its number
+  @media (max-width: 359px) {
+    .offer-unit {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
   }
 }
 

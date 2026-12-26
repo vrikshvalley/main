@@ -11,6 +11,7 @@ import {
   siPinterest 
 } from 'simple-icons';
 import { Sparkles } from 'lucide-react';
+import Year from '@/components/general/Year';
 import '@/styles/linkHub.scss';
 
 const socialLinks = [
@@ -102,8 +103,6 @@ const logoVariants = {
 };
 
 export default function LinkHub() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <div className="link-hub">
       {/* Animated background */}
@@ -167,7 +166,7 @@ export default function LinkHub() {
         {/* Footer */}
         <motion.footer className="link-hub-footer" variants={itemVariants}>
           <p className="footer-text">
-            © {currentYear} Vriksh Valley. All rights reserved.
+            © <Year /> Vriksh Valley. All rights reserved.
           </p>
           <p className="footer-subtext">
             Bringing nature closer to you, one plant at a time 🌿

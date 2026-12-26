@@ -44,19 +44,6 @@ $grey-dark: #374151;
       pointer-events: none;
     }
 
-    // No-results specific darker overlay
-    &.no-results-header {
-      &::after {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.85) 100%);
-      }
-
-      .header-content {
-        h1, p {
-          color: $white !important;
-        }
-      }
-    }
-
     @media (max-width: 768px) {
       aspect-ratio: 69 / 53;
       background-image: var(--hero-mobile, linear-gradient(135deg, #073b22 0%, #0d4a2b 60%, #145a36 100%));
@@ -802,51 +789,6 @@ $grey-dark: #374151;
             }
           }
 
-          // Suggestions dropdown
-          .toolbar-search-suggestions {
-            position: absolute;
-            top: calc(100% + 0.4rem);
-            left: 0;
-            width: 100%;
-            background: $white;
-            border: 2px solid rgba($teal, 0.2);
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-            z-index: 10;
-            overflow: hidden;
-
-            .suggestions-loading,
-            .no-suggestions {
-              padding: 0.75rem 0.875rem;
-              font-size: 0.875rem;
-              color: $grey-dark;
-            }
-
-            .suggestion-item {
-              display: flex;
-              align-items: center;
-              gap: 0.5rem;
-              width: 100%;
-              padding: 0.75rem 0.875rem;
-              background: transparent;
-              border: none;
-              cursor: pointer;
-              color: $dark-green;
-              font-size: 0.95rem;
-              font-weight: 500;
-              transition: all 0.2s;
-
-              svg {
-                color: $grey-medium;
-              }
-
-              &:hover,
-              &.active {
-                background: rgba($teal, 0.06);
-                color: $teal;
-              }
-            }
-          }
         }
       }
 
@@ -1839,36 +1781,6 @@ $grey-dark: #374151;
     }
   }
 
-  .browse-btn {
-    padding: 0.875rem 2.5rem;
-    background: linear-gradient(135deg, $teal 0%, color.adjust($teal, $lightness: 5%) 100%);
-    color: $white;
-    border: none;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 16px rgba($teal, 0.25);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba($teal, 0.35);
-      background: linear-gradient(135deg, color.adjust($teal, $lightness: 5%) 0%, color.adjust($teal, $lightness: 10%) 100%);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-
-    @media (max-width: 768px) {
-      padding: 0.75rem 2rem;
-      font-size: 0.9375rem;
-    }
-  }
 }
 
 // Loader animation

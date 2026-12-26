@@ -212,12 +212,6 @@
     }
   }
 
-  .products-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-
 
   // Featured Products Slider
   .featured-products-slider {
@@ -352,24 +346,12 @@
     }
   }
 
-  // Responsive padding
-  @media (max-width: 992px) {
-    .products-container {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
-  }
-
   @media (max-width: 768px) {
     .featured-title {
       font-size: 1.3rem;
       margin-bottom: 40px;
     }
     
-    .products-container {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
 
   }
 
@@ -379,19 +361,9 @@
       margin-bottom: 30px;
     }
     
-    .products-container {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-    }
 
   }
 
-  @media (max-width: 400px) {
-    .products-container {
-      gap: 0.5rem;
-    }
-  }
-  
   /* Slider-specific layout: each slide contains a grid of cards */
   .featured-products-slider {
     .slide-grid {

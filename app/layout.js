@@ -233,8 +233,8 @@ export default async function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: IMAGE_SCRIPT }} />
         <meta name="apple-mobile-web-app-title" content="Vriksh Valley" />
         {/* The two weights every page paints with first */}
-        <link rel="preload" href="/fonts/helvetica/Helvetica.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/helvetica/Helvetica-Bold.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/helvetica/Helvetica-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/helvetica/Helvetica-Bold-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* Product photos come from Cloudinary: open the connection early */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

@@ -32,7 +32,7 @@ export default function PlantHelpNudge() {
     const canShow = () =>
       !document.documentElement.hasAttribute('data-initial-loader') &&
       !document.body.classList.contains('mobile-menu-open') &&
-      !document.querySelector('.cart-modal, .ReactModal__Content');
+      !document.querySelector('.cart-modal');
 
     const show = () => {
       if (canShow()) setVisible(true);

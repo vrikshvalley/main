@@ -846,33 +846,6 @@ $mint: #35e498;
   border-top: 1px dashed rgba($ink, 0.2);
 }
 
-// cart page: benefits row
-.vv-summary__benefits {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: grid;
-    justify-items: center;
-    gap: 0.3rem;
-    padding: 0.7rem 0.4rem;
-    border-radius: 16px;
-    background: rgba($teal, 0.08);
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-align: center;
-    color: rgba($ink, 0.85);
-  }
-
-  span[aria-hidden] {
-    font-size: 1.25rem;
-  }
-}
-
 // the site-wide link padding would push these out of line with their text
 .vv-line a.vv-line__name,
 .vv-summary__trust a {

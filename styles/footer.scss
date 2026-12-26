@@ -90,6 +90,7 @@
 
         input {
           flex: 1;
+          min-width: 0; // narrow columns at 1024px: shrink instead of widening the page
           padding: 0.5rem;
           border: 2px solid rgba($text-secondary, 0.3);
           border-radius: 4px;

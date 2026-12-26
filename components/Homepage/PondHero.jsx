@@ -2,36 +2,20 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Instrument_Serif } from 'next/font/google';
-import { ArrowRight, Leaf, RotateCcw, ShieldCheck, Sparkles, Truck } from 'lucide-react';
-import LilyPad from '@/components/Homepage/LilyPad';
+import { Newsreader } from 'next/font/google';
+import { ArrowRight } from 'lucide-react';
 import '@/styles/pondHero.scss';
 
-const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin'], display: 'swap' });
+const serif = Newsreader({ weight: '500', subsets: ['latin'], display: 'swap' });
 
 /**
- * Pond hero: headline, calls to action, the shop's promises and its collections,
- * floating over hover-reactive water with lily pads in the margins. The CSS
- * gradient is the fallback; the WebGL water (lib/pond.js) fades in over it.
+ * Home hero: a bark photo that grows moss under the pointer (lib/moss.js), with
+ * the headline, the buttons and, on wide screens, the collection cards on it.
+ * styles/pondHero.scss places the photo so its dark foliage is always behind the
+ * headline, which is why nothing is laid over the photo to make text readable.
  */
 
-// x, y: centre as % of the hero. w: box width in px at a 1440px screen.
-// m: [x, y, w] below 1024px; pads without it are hidden there.
-// They stay in the side margins so they never sit under the copy.
-const PADS = [
-  { x: 7, y: 21, w: 210, turn: 25, m: [0, 2, 90], beads: true },
-  { x: 7, y: 76, w: 260, turn: -50, flower: true, m: [2, 99, 120] },
-  { x: 93, y: 15, w: 150, turn: 215, light: '#4c8f45', dark: '#235a32', m: [101, 2, 80] },
-  { x: 94, y: 49, w: 230, turn: 105, flower: true },
-  { x: 91, y: 87, w: 160, turn: -15, beads: true, m: [99, 98, 120] },
-];
-
-const PROMISES = [
-  { icon: Truck, title: 'Free shipping', text: 'Across India' },
-  { icon: RotateCcw, title: 'Arrives damaged?', text: 'Report it in 48 hours' },
-  { icon: ShieldCheck, title: 'Healthy plants', text: 'Checked before dispatch' },
-  { icon: Leaf, title: 'Eco packaging', text: 'Sustainable planters' },
-];
+const PHONE = '(max-width: 599px) and (max-aspect-ratio: 3/4)';
 
 const COLLECTIONS = [
   { name: 'Indoor Plants', href: '/category/plants/indoor-plants', image: 'indoor' },
@@ -77,61 +61,54 @@ export default function PondHero() {
 
   return (
     <div className="pondHero" ref={rootRef}>
-      <img
-        ref={bareRef}
-        src="/hero/moss-bare.webp"
-        alt=""
-        draggable={false}
-        aria-hidden="true"
-        className="pondWater"
-        style={{ objectFit: 'cover', objectPosition: 'center', pointerEvents: 'none', zIndex: 0 }}
-      />
-      <canvas className="pondWater" ref={canvasRef} aria-hidden="true" style={{ zIndex: 0 }} />
+      <div className="heroPhoto">
+        {/* Made by tools/moss-layer.mjs. The phone copy is sharp only in the part a phone shows. */}
+        <picture>
+          <source type="image/avif" media={PHONE} srcSet="/hero/moss-bare-phone.avif" />
+          <source type="image/avif" srcSet="/hero/moss-bare.avif" />
+          {/* data-fade: app/layout.js shows it as soon as it has loaded */}
+          <img
+            ref={bareRef}
+            src="/hero/moss-bare.webp"
+            alt=""
+            width={1920}
+            height={1080}
+            draggable={false}
+            fetchPriority="high"
+            className="img-fade"
+            data-fade=""
+            suppressHydrationWarning
+          />
+        </picture>
+        <canvas ref={canvasRef} aria-hidden="true" />
+      </div>
 
-      <div className="pondContent">
-        <h1 className={`heroTitle pondFade ${serif.className}`} style={{ '--d': '0.05s' }}>
-          <span className="heroLine">Bring Nature Home,</span>{' '}
-          <em className="heroAccent">Your Way.</em>
-        </h1>
-        <p className="heroSubtitle pondFade" style={{ '--d': '0.15s' }}>
-          A curated experience for plant lovers: discover, shop and care for plants,
-          planters and home greens, all in one place.
-        </p>
-        <div className="heroActions pondFade" style={{ '--d': '0.25s' }}>
-          <Link prefetch={false} href="/products" className="heroButton heroButton--primary">
-            Shop Now <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link href="#featured" className="heroButton">
-            <Sparkles size={18} aria-hidden="true" /> Get Personalised Picks
-          </Link>
-        </div>
+      <h1 className="heroTitle pondFade" style={{ '--d': '0.05s' }}>
+        Bring nature home,{' '}
+        <br />
+        <span className={serif.className}>One leaf at a time</span>
+      </h1>
+      <div className="heroActions pondFade" style={{ '--d': '0.15s' }}>
+        <Link prefetch={false} href="/products" className="heroButton heroButton--primary">
+          Shop now <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        <Link href="#featured" className="heroButton">
+          Get personalised picks
+        </Link>
+      </div>
 
-        <ul className="heroPromises pondFade" style={{ '--d': '0.35s' }}>
-          {PROMISES.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
-              <span>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </span>
+      <nav className="heroCollections pondFade" style={{ '--d': '0.35s' }} aria-label="Shop by collection">
+        <ul>
+          {COLLECTIONS.map(({ name, href, image }) => (
+            <li key={name}>
+              <Link prefetch={false} href={href}>
+                <img src={`/hero/tiles/${image}.webp`} alt="" width={224} height={224} decoding="async" />
+                {name}
+              </Link>
             </li>
           ))}
         </ul>
-
-        <nav className="heroCollections pondFade" style={{ '--d': '0.45s' }} aria-labelledby="hero-collections">
-          <h2 id="hero-collections">Explore our collections</h2>
-          <ul>
-            {COLLECTIONS.map(({ name, href, image }) => (
-              <li key={name}>
-                <Link prefetch={false} href={href}>
-                  <img src={`/hero/tiles/${image}.webp`} alt="" width={224} height={224} decoding="async" />
-                  <span>{name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      </nav>
     </div>
   );
 }

@@ -47,3 +47,12 @@ test("a product whose id has spaces can be read on its own", async ({ request })
   expect(res.status()).toBe(200);
   expect((await res.json()).product.name).toBe(spaced.name);
 });
+
+test("the menu gets its categories without the database library", async ({ page }) => {
+  const database = [];
+  page.on("request", (request) => request.url().includes("firestore.googleapis.com") && database.push(request.url()));
+  const [response] = await Promise.all([page.waitForResponse(/\/api\/categories$/), page.goto("/about-us")]);
+  expect((await response.json()).categories.length).toBeGreaterThan(0);
+  await page.waitForLoadState("networkidle");
+  expect(database).toEqual([]);
+});

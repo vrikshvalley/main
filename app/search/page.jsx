@@ -7,7 +7,6 @@ import Navbar from '@/components/general/Navbar';
 import Footer from '@/components/general/Footer';
 import WhatsAppButton from '@/components/general/WhatsAppButton';
 import Button from '@/components/general/Button';
-import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import ProductGrid, { PAGE_SIZE } from '@/components/products/ProductGrid';
 import TheLoader from '@/components/general/TheLoader';
 import { searchProducts } from '@/lib/searchService';
@@ -70,17 +69,6 @@ function SearchContent() {
       setLoading(false);
     }
   }, [query, filters]);
-
-  // Update sticky header based on search results
-  useEffect(() => {
-    const title = searchResults.length === 0 ? "No Results Found" : "Search Results";
-    const subtitle = searchResults.length === 0 
-      ? `for "${query}"` 
-      : `${searchResults.length} result${searchResults.length !== 1 ? 's' : ''}`;
-    
-    setStickyHeaderData({ title, subtitle });
-    return () => setStickyHeaderData({ title: null, subtitle: null });
-  }, [searchResults, query]);
 
   const handleFilterChange = (filterType, value) => {
     setFilters(prev => ({

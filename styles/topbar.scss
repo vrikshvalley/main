@@ -30,46 +30,6 @@
     min-width: 0;
   }
 
-  .impact-text {
-    font-family: 'Helvetica', Arial, sans-serif;
-    font-size: 0.8rem;
-    color: $text-primary;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex: 1;
-    justify-content: center;
-
-    .impact-icon {
-      font-size: 1rem;
-    }
-  }
-
-  .impact-marquee {
-    flex: 1;
-    overflow: hidden;
-    position: relative;
-    height: 24px;
-    display: flex;
-    align-items: center;
-
-    .marquee-content {
-      display: flex;
-      gap: 3rem;
-      animation: marquee 20s linear infinite;
-      white-space: nowrap;
-
-      span {
-        font-family: 'Helvetica', Arial, sans-serif;
-        font-size: 0.75rem;
-        color: $primary-bg;
-        font-weight: 500;
-        display: inline-block;
-      }
-    }
-  }
-
   @keyframes marquee {
     0% {
       transform: translateX(0);
@@ -150,12 +110,6 @@
       display: none !important;
     }
 
-    .impact-marquee {
-      .marquee-content span {
-        font-size: 0.7rem;
-      }
-    }
-
     .topbar-links {
       font-size: 1rem;
       gap: 0.5rem;
@@ -174,14 +128,6 @@
     .topbar-logo img {
       width: 24px !important;
       height: 24px !important;
-    }
-
-    .impact-marquee {
-      height: 20px;
-
-      .marquee-content span {
-        font-size: 0.65rem;
-      }
     }
 
     .topbar-links {

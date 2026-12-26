@@ -178,34 +178,6 @@ $text-muted: rgba($dark-green, 0.6);
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
-    .toggle-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.25rem;
-      background: transparent;
-      border: none;
-      border-radius: 7px;
-      font-weight: 500;
-      color: $text-secondary;
-      cursor: pointer;
-      transition: all 0.3s ease;
-
-      svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      &:hover {
-        background: rgba($teal, 0.1);
-        color: $teal;
-      }
-
-      &.active {
-        background: $teal;
-        color: $white;
-      }
-    }
   }
 
   // Orders Tracking List (for tracking view mode)
@@ -501,27 +473,6 @@ $text-muted: rgba($dark-green, 0.6);
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 2rem;
-  }
-
-  // Back button
-  .back-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.25rem;
-    background: $white;
-    border: 2px solid $teal;
-    border-radius: 8px;
-    color: $teal;
-    font-weight: 500;
-    cursor: pointer;
-    margin-bottom: 2rem;
-    transition: all 0.3s ease;
-
-    &:hover {
-      background: rgba(28, 158, 91, 0.05);
-      transform: translateX(-4px);
-    }
   }
 
   // Page header
@@ -1124,13 +1075,6 @@ $text-muted: rgba($dark-green, 0.6);
   .orders-page {
     .order-stats {
       grid-template-columns: 1fr;
-    }
-
-    .view-toggle {
-      .toggle-btn {
-        flex: 1;
-        justify-content: center;
-      }
     }
 
     .order-card .order-card-body .order-items-preview {

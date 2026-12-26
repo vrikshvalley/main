@@ -1,19 +1,12 @@
 'use client';
-import { useEffect } from 'react';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/general/Breadcrumbs';
-import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { useSplitType } from '@/lib/hooks/useSplitType';
 import '@/styles/pages.scss';
 import { RETURN_RULE } from '@/lib/policy';
 
 export default function TermsOfServices() {
   const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
-
-  useEffect(() => {
-    setStickyHeaderData({ title: "Terms of Services", subtitle: "Please read these terms carefully" });
-    return () => setStickyHeaderData({ title: null, subtitle: null });
-  }, []);
 
   return (
     <div className="page-container">

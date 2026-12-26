@@ -28,18 +28,6 @@
     margin-bottom: 3rem;
   }
 
-  .header-icon {
-    width: 48px;
-    height: 48px;
-    color: $white;
-    margin: 0 auto 1rem;
-    stroke-width: 2px;
-
-    @media (max-width: 400px) {
-      width: 40px;
-      height: 40px;
-    }
-  }
 }
 
 .section-title {
@@ -96,7 +84,6 @@
     width: 100%;
   }
   background: rgba($text-primary, 0.95);
-  backdrop-filter: blur(25px);
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid rgba($accent-primary, 0.15);

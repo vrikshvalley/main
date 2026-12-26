@@ -57,7 +57,7 @@ public/         Static assets (keep individual files small; prefer WebP)
 
 Notable files:
 
-- `components/Homepage/PondHero.jsx` is the hero. Lily pad positions are the `PADS` list in that file, the pad art is `LilyPad.jsx`, and the water and ripples are in `lib/pond.js`.
+- `components/Homepage/PondHero.jsx` is the hero. `lib/moss.js` grows moss on the bark photo under the pointer. `styles/pondHero.scss` pins the photo to the headline (`--pin-x` and `--pin-y`) so dark foliage is always behind the words; if the photo changes, set those again.
 - `components/general/Reveal.jsx` is the scroll-reveal wrapper that lets `app/page.jsx` stay a server component.
 - `lib/serverAuth.js` verifies Firebase ID tokens for API routes. Client calls use `lib/authFetch.js`.
 - `lib/servicePrices.js` holds server-trusted prices for non-catalogue services (Plant Doctor).

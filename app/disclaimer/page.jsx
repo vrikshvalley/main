@@ -1,18 +1,11 @@
 'use client';
-import { useEffect } from 'react';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/general/Breadcrumbs';
-import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { useSplitType } from '@/lib/hooks/useSplitType';
 import '@/styles/pages.scss';
 
 export default function Disclaimer() {
   const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
-
-  useEffect(() => {
-    setStickyHeaderData({ title: "Disclaimer", subtitle: "Important information about our services and products" });
-    return () => setStickyHeaderData({ title: null, subtitle: null });
-  }, []);
 
   return (
     <div className="page-container">

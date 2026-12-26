@@ -1,19 +1,12 @@
 'use client';
-import { useEffect } from 'react';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/general/Breadcrumbs';
-import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { useSplitType } from '@/lib/hooks/useSplitType';
 import '@/styles/pages.scss';
 import { RETURN_RULE, RETURN_REMEDY, RETURN_WINDOW_HOURS, damageReportLink } from '@/lib/policy';
 
 export default function CancellationReturn() {
   const bannerRef = useSplitType('.hero-banner h1', { delay: 0.1, stagger: 0.05, duration: 0.7 });
-
-  useEffect(() => {
-    setStickyHeaderData({ title: "Cancellation & Refund Policy", subtitle: "Clear and transparent policies for your peace of mind" });
-    return () => setStickyHeaderData({ title: null, subtitle: null });
-  }, []);
 
   return (
     <div className="page-container">

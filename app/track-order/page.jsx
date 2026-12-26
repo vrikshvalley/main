@@ -1,8 +1,7 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/general/Breadcrumbs';
-import { setStickyHeaderData } from '@/lib/stickyHeaderStore';
 import { Search, Package } from 'lucide-react';
 import { showErrorToast } from '@/lib/toastHelpers';
 import '@/styles/pages.scss';
@@ -12,11 +11,6 @@ export default function TrackOrder() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
-
-  useEffect(() => {
-    setStickyHeaderData({ title: "Track Your Order", subtitle: "Enter your order ID to track your shipment" });
-    return () => setStickyHeaderData({ title: null, subtitle: null });
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

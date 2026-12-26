@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { useBreakpoint } from '@/lib/hooks/useBreakpoint';
@@ -34,7 +34,7 @@ export default function ProductShelf({ eyebrow, title, href, initial, query, pre
   const perSlide = breakpoint === 'desktop' ? 4 : 2;
 
   useEffect(() => {
-    setMounted(true);
+    startTransition(() => setMounted(true)); // in slices, so three rows at once block a slow phone for less time
     if (initial?.length) return undefined;
     let live = true;
     import('@/lib/services/productService')

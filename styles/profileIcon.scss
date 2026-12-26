@@ -31,49 +31,7 @@
     margin-top: 2px;
     line-height: 1;
     
-    .user-name {
-      font-weight: 600;
-      color: $primary-bg;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-    }
 
-    .profile-link,
-    .auth-link {
-      color: $primary-bg;
-      text-decoration: none;
-      font-size: 1rem;
-      font-family: 'Helvetica', Arial, sans-serif;
-      transition: all 0.2s ease;
-      position: relative;
-      display: inline-block;
-      white-space: nowrap;
-      padding: 0;
-    }
-
-    .auth-link {
-      margin: 2px 0 0;
-      
-      &:hover {
-        cursor: pointer;
-        font-weight: bold;
-        color: $text-secondary;
-      }
-
-      &::after {
-        content: '';
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 1px;
-        background: $accent-primary;
-        transition: width 0.3s ease;
-      }
-
-      &:hover::after {
-        width: 100%;
-      }
-    }
   }
 
   // Responsive sizing
@@ -86,10 +44,6 @@
     .profile-text {
       font-size: 0.65rem;
 
-      .profile-link,
-      .auth-link {
-        font-size: 0.75rem;
-      }
     }
   }
 
@@ -102,10 +56,6 @@
     .profile-text {
       font-size: 0.6rem;
 
-      .profile-link,
-      .auth-link {
-        font-size: 0.7rem;
-      }
     }
   }
 }

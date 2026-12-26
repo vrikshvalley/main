@@ -9,18 +9,15 @@
 
 # misc
 .DS_Store
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
 
-# local env files
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local.example
-.env.template
+# env files: every one of them can hold keys, only the empty example is shared
+.env*
+!.env.example
 
 # firebase credentials
 serviceAccountKey.json
@@ -31,6 +28,8 @@ serviceAccountKey.json
 
 # internal docs, agent files, and local tooling
 AGENTS.md
+/.claude/
+/.vercel/
 /docs/
 .hintrc
 firestore.rules
@@ -52,6 +51,11 @@ uploadProducts.json
 products_converted.json
 # admin
 /.admin-backup
+
 # browser test output
 /test-results
 /playwright-report
+
+# hero prototype and its photos (the site uses public/hero, the originals are in tools)
+/moss-growth-hero.html
+/bark-hero-*.webp

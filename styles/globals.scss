@@ -28,37 +28,24 @@
   --home-heading-margin: 1.5rem;
 }
 
-/* Helvetica Font Family */
-@font-face {
-  font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+// Helvetica, each style in two files. The small one holds Latin letters, everyday
+// punctuation and the rupee sign, which is all most pages need. The full file is only
+// fetched by a page that shows something rarer. After replacing a full file:
+//   pyftsubset X.woff2 --unicodes=<$latin> --layout-features=* --flavor=woff2 --output-file=X-latin.woff2
+$latin: 'U+20-7E, U+A0-FF, U+2010-2027, U+2030, U+2039-203A, U+20B9, U+2122, U+2212';
+$rare: 'U+100-36F, U+2000-200A, U+2028-202F, U+2031-2038, U+203B-205F, U+20A0-20B8, U+20BA, U+2100-2121, U+2123-214E, U+2202-2211, U+2213-2265';
 
-@font-face {
-  font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica-Oblique.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Helvetica';
-  src: url('/fonts/helvetica/Helvetica-BoldOblique.woff2') format('woff2');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
+@each $file, $weight, $style in ('Helvetica' 400 normal, 'Helvetica-Bold' 700 normal, 'Helvetica-Oblique' 400 italic, 'Helvetica-BoldOblique' 700 italic) {
+  @each $suffix, $range in ('': $rare, '-latin': $latin) {
+    @font-face {
+      font-family: 'Helvetica';
+      src: url('/fonts/helvetica/#{$file}#{$suffix}.woff2') format('woff2');
+      font-weight: $weight;
+      font-style: $style;
+      font-display: swap;
+      unicode-range: #{$range};
+    }
+  }
 }
 
 * { 
@@ -163,7 +150,6 @@ html[data-initial-loader='1'] {
   .team-grid,
   .meet-our-team,
   .blog-grid,
-  .products-container,
   .mobile-menu,
   .expanded-search-bar {
     -webkit-overflow-scrolling: touch;
@@ -317,43 +303,6 @@ a:hover {
   gap: 1rem;
 }
 
-.hero-slider {
-  width: 100%;
-  height: 60vh;
-  margin: 0;
-  padding: 0;
-
-  .swiper-pagination-bullet {
-    background: $text-primary;
-    opacity: 0.7;
-  }
-  .swiper-pagination-bullet-active {
-    background: $accent-primary;
-    opacity: 1;
-    box-shadow: $shadow-glow;
-  }
-}
-
-.hero-text {
-  text-align: center;
-  bottom: 20px;
-  left: 20px;
-  color: $text-primary;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
-}
-
-.ReactModal__Overlay {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.ReactModal__Content {
-  position: relative !important;
-  inset: auto !important;
-  margin: auto !important;
-}
-
 // Scroll sections
 .scroll-section {
   scroll-margin-top: 100px; // Offset for navbar height
@@ -479,7 +428,8 @@ a:hover {
 }
 
 // ============================================
-// Image placeholder (ImgWithLoader): compositor-only shimmer + fade-in
+// Image placeholder: a still tint, then the photo fades in. Not animated: dozens
+// can be waiting at once, and each would keep the page redrawing.
 // ============================================
 .img-shimmer {
   position: absolute;
@@ -489,20 +439,6 @@ a:hover {
   border-radius: inherit;
   background: rgba($teal, 0.1);
   pointer-events: none;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
-    transform: translateX(-100%);
-    // a few sweeps only: an image not requested yet must not keep the GPU busy
-    animation: vvShimmer 1.4s ease-in-out 4;
-  }
-}
-
-@keyframes vvShimmer {
-  to { transform: translateX(100%); }
 }
 
 .img-fade {
@@ -536,10 +472,6 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .img-shimmer::after {
-    animation: none;
-  }
-
   .img-fade {
     transition: none;
   }
