@@ -56,6 +56,5 @@ products_converted.json
 /test-results
 /playwright-report
 
-# hero prototype and its photos (the site uses public/hero, the originals are in tools)
+# hero prototype
 /moss-growth-hero.html
-/bark-hero-*.webp

@@ -71,8 +71,8 @@ export default function PondHero() {
             ref={bareRef}
             src="/hero/moss-bare.webp"
             alt=""
-            width={1920}
-            height={1080}
+            width={2560}
+            height={1440}
             draggable={false}
             fetchPriority="high"
             className="img-fade"
