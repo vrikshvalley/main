@@ -17,7 +17,8 @@ import {
   ImageIcon, 
   Info,
   Users,
-  BookOpen
+  BookOpen,
+  Crown
 } from 'lucide-react';
 import '@/styles/homeSidebar.scss';
 
@@ -35,10 +36,13 @@ export default function HomeSidebar() {
     { id: 'impact', label: 'Impact', icon: Leaf },
     { id: 'featured', label: 'Featured', icon: Star },
     { id: 'why-choose', label: 'Why Us', icon: Heart },
+    { id: 'shop-by-category', label: 'Categories', icon: Grid3x3 },
     { id: 'new-arrivals', label: 'New Arrivals', icon: Sparkles },
+    { id: 'premium-collection', label: 'Premium', icon: Crown },
     { id: 'testimonials', label: 'Reviews', icon: MessageCircle },
     { id: 'faqs', label: 'FAQs', icon: HelpCircle },
     { id: 'location', label: 'Location', icon: MapPin },
+    { id: 'gallery', label: 'Gallery', icon: ImageIcon },
     { id: 'about', label: 'About', icon: Info },
     { id: 'team', label: 'Team', icon: Users },
     { id: 'blogs', label: 'Blogs', icon: BookOpen },

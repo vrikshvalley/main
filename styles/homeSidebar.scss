@@ -47,6 +47,10 @@
     flex-wrap: nowrap;
     overflow: visible;
     padding: 6px;
+
+    @media (max-width: 1000px) {
+      gap: 0;
+    }
   }
 
   .sidebar-item {
@@ -72,6 +76,17 @@
 
     /* Prevent items from shrinking to keep them on one line */
     flex: 0 0 auto;
+
+    // on tablets all fourteen fit between the WhatsApp and to-top buttons
+    @media (max-width: 1000px) {
+      width: 44px;
+      height: 44px;
+    }
+
+    @media (max-width: 830px) {
+      width: 38px;
+      min-width: 0;
+    }
 
     &:hover {
       background: rgba($white, 0.1);

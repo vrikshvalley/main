@@ -2,6 +2,7 @@
 
 // A white band across the page, then a gap before the next sections.
 #impact {
+  scroll-margin-top: 100px; // stops below the header, like .scroll-section
   margin-bottom: 2.5rem;
   background: $white;
 
