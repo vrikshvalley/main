@@ -84,27 +84,9 @@ export default function PondHero() {
         draggable={false}
         aria-hidden="true"
         className="pondWater"
-        style={{ objectFit: 'cover', objectPosition: 'center', pointerEvents: 'none' }}
+        style={{ objectFit: 'cover', objectPosition: 'center', pointerEvents: 'none', zIndex: 0 }}
       />
-      <canvas className="pondWater" ref={canvasRef} aria-hidden="true" style={{ zIndex: 1 }} />
-
-      <div className="pondPads" aria-hidden="true">
-        {PADS.map(({ x, y, w, m, ...pad }, i) => (
-          <div
-            key={i}
-            data-pad
-            className={`pondPad${m ? '' : ' pondPad--wide'}`}
-            style={{
-              '--x': `${x}%`,
-              '--y': `${y}%`,
-              '--w': w,
-              ...(m ? { '--mx': `${m[0]}%`, '--my': `${m[1]}%`, '--mw': m[2] } : {}),
-            }}
-          >
-            <LilyPad id={i} {...pad} />
-          </div>
-        ))}
-      </div>
+      <canvas className="pondWater" ref={canvasRef} aria-hidden="true" style={{ zIndex: 0 }} />
 
       <div className="pondContent">
         <h1 className={`heroTitle pondFade ${serif.className}`} style={{ '--d': '0.05s' }}>
