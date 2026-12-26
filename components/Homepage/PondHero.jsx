@@ -45,6 +45,7 @@ const COLLECTIONS = [
 
 export default function PondHero() {
   const rootRef = useRef(null);
+  const bareRef = useRef(null);
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -52,11 +53,11 @@ export default function PondHero() {
     let cancelled = false;
 
     const start = async () => {
-      const { createPond } = await import('@/lib/pond');
-      if (!cancelled) destroy = createPond(rootRef.current, canvasRef.current);
+      const { createMoss } = await import('@/lib/moss');
+      if (!cancelled) destroy = createMoss(rootRef.current, bareRef.current, canvasRef.current);
     };
 
-    // compiling the water shader can hitch a frame: wait until the intro is over
+    // wait until the intro loader is over before initializing the canvas
     const afterIntro = () => {
       if (document.documentElement.hasAttribute('data-initial-loader')) {
         window.addEventListener('vv:intro-done', start, { once: true });
@@ -76,7 +77,16 @@ export default function PondHero() {
 
   return (
     <div className="pondHero" ref={rootRef}>
-      <canvas className="pondWater" ref={canvasRef} aria-hidden="true" />
+      <img
+        ref={bareRef}
+        src="/hero/moss-bare.webp"
+        alt=""
+        draggable={false}
+        aria-hidden="true"
+        className="pondWater"
+        style={{ objectFit: 'cover', objectPosition: 'center', pointerEvents: 'none' }}
+      />
+      <canvas className="pondWater" ref={canvasRef} aria-hidden="true" style={{ zIndex: 1 }} />
 
       <div className="pondPads" aria-hidden="true">
         {PADS.map(({ x, y, w, m, ...pad }, i) => (
